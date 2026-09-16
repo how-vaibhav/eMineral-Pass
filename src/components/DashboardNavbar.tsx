@@ -148,66 +148,92 @@ function DashboardNavbarComponent() {
         </div>
 
         {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden pb-4 space-y-2 border-t border-slate-200 dark:border-slate-800 pt-4">
-            {isAuthenticated && (
-              <>
-                <Link
-                  href="/form"
-                  className="block text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 py-2 transition"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <TextGenerateEffect
-                    words="New Form"
-                    duration={0.8}
-                    filter={false}
-                  />
-                </Link>
-                <Link
-                  href="/dashboard"
-                  className="block text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 py-2 transition"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <TextGenerateEffect
-                    words="Dashboard"
-                    duration={0.8}
-                    filter={false}
-                  />
-                </Link>
-              </>
-            )}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, filter: "blur(10px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -10, filter: "blur(10px)" }}
+              transition={{ duration: 0.2 }}
+              className={`md:hidden absolute top-[72px] left-4 right-4 z-40 rounded-2xl shadow-2xl overflow-hidden ${
+                effectiveTheme === "dark"
+                  ? "bg-slate-900/95 border border-slate-800/80 backdrop-blur-xl shadow-black/50"
+                  : "bg-white/95 border border-slate-200/80 backdrop-blur-xl shadow-slate-200/50"
+              }`}
+            >
+              <div className="p-5 space-y-4">
+                {isAuthenticated && (
+                  <div className="space-y-2">
+                    <Link
+                      href="/form"
+                      className={`flex items-center gap-3 p-3 rounded-xl font-medium transition-colors ${
+                        effectiveTheme === "dark"
+                          ? "text-slate-200 hover:bg-slate-800"
+                          : "text-slate-700 hover:bg-slate-100"
+                      }`}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+                      </div>
+                      New eForm-C
+                    </Link>
+                    <Link
+                      href="/dashboard"
+                      className={`flex items-center gap-3 p-3 rounded-xl font-medium transition-colors ${
+                        effectiveTheme === "dark"
+                          ? "text-slate-200 hover:bg-slate-800"
+                          : "text-slate-700 hover:bg-slate-100"
+                      }`}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                      </div>
+                      Dashboard
+                    </Link>
+                  </div>
+                )}
 
-            {isAuthenticated && user ? (
-              <>
-                <div className="py-2 text-sm text-slate-600 dark:text-slate-400">
-                  {user.email}
-                </div>
-                <button
-                  onClick={handleSignOut}
-                  className="w-full text-left text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 py-2 transition"
-                >
-                  <TextGenerateEffect
-                    words="Sign Out"
-                    duration={0.8}
-                    filter={false}
-                  />
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/auth/login"
-                className="block text-sm font-medium text-white bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 px-4 py-2 rounded-lg transition text-center"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <TextGenerateEffect
-                  words="Sign In"
-                  duration={0.8}
-                  filter={false}
-                />
-              </Link>
-            )}
-          </div>
-        )}
+                {isAuthenticated && user ? (
+                  <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <div className={`flex items-center gap-3 p-3 rounded-xl ${effectiveTheme === "dark" ? "bg-slate-800/50" : "bg-slate-50"}`}>
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+                        {(user.user_metadata?.full_name || user.email || "U")[0].toUpperCase()}
+                      </div>
+                      <div className="flex-1 overflow-hidden">
+                        <p className={`text-sm font-semibold truncate ${effectiveTheme === "dark" ? "text-slate-200" : "text-slate-800"}`}>
+                          {user.user_metadata?.full_name || "User"}
+                        </p>
+                        <p className={`text-xs truncate ${effectiveTheme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
+                          {user.email}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={handleSignOut}
+                      className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                        effectiveTheme === "dark"
+                          ? "bg-red-500/10 text-red-400 hover:bg-red-500/20"
+                          : "bg-red-50 text-red-600 hover:bg-red-100"
+                      }`}
+                    >
+                      <LogOut className="w-4 h-4" /> Sign Out
+                    </button>
+                  </div>
+                ) : (
+                  <Link
+                    href="/auth/login"
+                    className="flex items-center justify-center w-full px-4 py-3 rounded-xl text-sm font-semibold text-white bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 transition"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Sign In
+                  </Link>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </nav>
   );

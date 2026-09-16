@@ -255,7 +255,7 @@ export function WorkflowBeamDiagram({ isDark }: { isDark: boolean }) {
 export function WorkflowSection({ isDark }: { isDark: boolean }) {
   return (
     <section
-      className={`relative py-24 px-6 overflow-hidden transition-colors ${
+      className={`relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden transition-colors ${
         isDark ? "bg-slate-950" : "bg-slate-50"
       }`}
     >
@@ -273,7 +273,7 @@ export function WorkflowSection({ isDark }: { isDark: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 mb-6">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
@@ -281,10 +281,10 @@ export function WorkflowSection({ isDark }: { isDark: boolean }) {
               End-to-End Workflow
             </span>
           </div>
-          <h2 className={`text-4xl sm:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-slate-900"}`}>
+          <h2 className={`text-3xl sm:text-5xl font-bold mb-4 leading-tight ${isDark ? "text-white" : "text-slate-900"}`}>
             How Mineral Track Works
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+          <p className={`text-base sm:text-lg max-w-2xl mx-auto px-2 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
             From form submission to verified digital pass — the entire mineral
             transportation authorization flow, automated and
             government-compliant.
@@ -316,7 +316,7 @@ export function WorkflowSection({ isDark }: { isDark: boolean }) {
           </div>
           <WorkflowBeamDiagram isDark={isDark} />
           {/* Legend */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 pb-5 border-t border-slate-700/40 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-x-6 sm:gap-y-2 px-4 sm:px-6 pb-5 border-t border-slate-700/40 pt-4">
             <LegendItem color="bg-blue-500" label="Form inputs" />
             <LegendItem color="bg-cyan-500" label="Mineral Track engine" />
             <LegendItem color="bg-emerald-500" label="QR pass output" />
