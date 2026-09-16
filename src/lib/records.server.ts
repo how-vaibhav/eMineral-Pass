@@ -172,6 +172,7 @@ export async function createRecord({
       record: {
         ...(record as any),
         qr_code_url: qrCodeUrl,
+        qr_code_data_url: qrCodeDataUrl,
         pdf_url: pdfUrl,
         eform_c_no: eformCNo,
         generated_on: generatedOnFormatted,

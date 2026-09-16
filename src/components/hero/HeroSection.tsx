@@ -55,7 +55,7 @@ export function HeroSection() {
         {/* Headline */}
         <motion.h1
           variants={item}
-          className="text-5xl sm:text-6xl md:text-[6.5rem] font-extrabold tracking-tight leading-[1.05] mb-8"
+          className="text-4xl sm:text-6xl md:text-[6.5rem] font-extrabold tracking-tight leading-[1.05] mb-6 sm:mb-8"
         >
           <span className="block text-slate-900 dark:text-white mb-2">
             The Digital

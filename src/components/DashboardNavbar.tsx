@@ -91,16 +91,16 @@ function DashboardNavbarComponent() {
 
             {/* User Menu */}
             {isAuthenticated && user ? (
-              <div className="flex items-center gap-4 pl-4 border-l border-slate-200 dark:border-slate-700">
-                <span className="text-sm text-slate-600 dark:text-slate-400">
-                  {user.email}
+              <div className="flex items-center gap-4 pl-4 border-l border-border/50">
+                <span className="text-sm font-medium text-foreground max-w-[150px] truncate">
+                  {user.user_metadata?.full_name || user.email}
                 </span>
                 <button
                   onClick={handleSignOut}
-                  className="p-2 rounded-lg bg-red-100 dark:bg-red-950 hover:bg-red-200 dark:hover:bg-red-900 transition"
+                  className="p-2 rounded-lg bg-red-100/50 dark:bg-red-900/30 hover:bg-red-200/70 dark:hover:bg-red-900/50 border border-red-200 dark:border-red-800 transition-colors"
                   title="Sign out"
                 >
-                  <LogOut className="w-5 h-5 text-red-600 dark:text-red-400" />
+                  <LogOut className="w-4 h-4 text-red-600 dark:text-red-400" />
                 </button>
               </div>
             ) : (

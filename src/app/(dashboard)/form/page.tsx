@@ -231,59 +231,6 @@ export default function FormPage() {
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="mb-6"
             >
-              {/* ── Hero Banner ── */}
-              <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-500 via-teal-500 to-cyan-600 p-6 sm:p-8 mb-6 shadow-2xl shadow-emerald-500/20">
-                {/* Grid texture overlay */}
-                <div
-                  className="absolute inset-0 opacity-[0.06]"
-                  style={{
-                    backgroundImage:
-                      "url(\"data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E\")",
-                  }}
-                />
-                {/* Glow blobs */}
-                <div className="absolute -top-12 -right-12 w-56 h-56 bg-white/10 rounded-full blur-3xl" />
-                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-200/20 rounded-full blur-2xl" />
-
-                <div className="relative flex flex-col sm:flex-row sm:items-center gap-4">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                    className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shrink-0"
-                  >
-                    <CheckCircle2 className="w-8 h-8 text-white" />
-                  </motion.div>
-                  <div className="flex-1">
-                    <motion.h2
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 }}
-                      className="text-2xl sm:text-3xl font-bold text-white mb-1"
-                    >
-                      eForm-C Generated Successfully!
-                    </motion.h2>
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.4 }}
-                      className="text-emerald-100 text-sm"
-                    >
-                      Your mineral transportation pass is ready. Present the QR
-                      code at checkpoints.
-                    </motion.p>
-                  </div>
-                  <motion.button
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.5 }}
-                    onClick={handleCreateNewEntry}
-                    className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-sm font-semibold transition-all"
-                  >
-                    <PlusCircle className="w-4 h-4" /> New Entry
-                  </motion.button>
-                </div>
-              </div>
 
               {/* ── Main Content: QR + Info ── */}
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
@@ -294,14 +241,14 @@ export default function FormPage() {
                   transition={{ delay: 0.25 }}
                   className="lg:col-span-2 flex flex-col items-center justify-center gap-5 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/30"
                 >
-                  {generatedRecord.qr_code_url ? (
+                  {generatedRecord.qr_code_data_url || generatedRecord.qr_code_url ? (
                     <>
                       {/* QR glow ring */}
                       <div className="relative">
                         <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-emerald-400 to-cyan-400 blur-xl opacity-30 scale-110" />
                         <div className="relative p-3 rounded-2xl bg-white border-2 border-emerald-200 dark:border-emerald-500/30 shadow-lg">
                           <img
-                            src={generatedRecord.qr_code_url}
+                            src={generatedRecord.qr_code_data_url || generatedRecord.qr_code_url}
                             alt="eForm-C QR Code"
                             className="w-44 h-44 sm:w-52 sm:h-52 rounded-lg"
                           />
