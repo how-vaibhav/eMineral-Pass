@@ -8,7 +8,7 @@ import {
   getPublicRecordUrl,
 } from "@/lib/qr-generator";
 import { generateAndStorePDF } from "@/lib/pdf-generator";
-import { FormFieldDefinition, FormSubmissionData, Record } from "@/types";
+import { FormSubmissionData } from "@/types";
 import { v4 as uuidv4 } from "uuid";
 import { addHours } from "date-fns";
 import {
@@ -19,7 +19,6 @@ import {
 interface CreateRecordInput {
   userId: string;
   formData: FormSubmissionData;
-  fields: FormFieldDefinition[];
   validityHours?: number;
 }
 
@@ -45,7 +44,6 @@ function generateNumericEformCNo(): string {
 export async function createRecord({
   userId,
   formData,
-  fields,
   validityHours = 24,
 }: CreateRecordInput) {
   try {

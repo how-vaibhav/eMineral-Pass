@@ -3,7 +3,6 @@
 import { useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  CheckCircle2,
   Download,
   ExternalLink,
   PlusCircle,
@@ -15,26 +14,16 @@ import {
   ArrowLeft,
   Copy,
   Check,
-  Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
 import { Input, TextArea, Select } from "@/components/ui/Input";
 import { useAuth } from "@/context/AuthContext";
-import { useTheme } from "@/context/ThemeContext";
 import { createRecord } from "@/lib/records.server";
 import { validateFormSubmission } from "@/lib/validation";
 import { FormSubmissionData } from "@/types";
 import {
   EFORM_C_SCHEMA,
   getEditableFields,
-  getFormSections,
   EFORM_C_HEADER,
   VEHICLE_SECTION_HEADER,
   getMainFormFields,
@@ -43,13 +32,10 @@ import {
 
 export default function FormPage() {
   const { user } = useAuth();
-  const { effectiveTheme } = useTheme();
   const [formData, setFormData] = useState<FormSubmissionData>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
   const [generatedRecord, setGeneratedRecord] = useState<any>(null);
-  const isDark = effectiveTheme === "dark";
 
   // Memoize form fields to prevent recalculation
   const mainFormFields = useMemo(() => getMainFormFields(), []);
@@ -105,20 +91,17 @@ export default function FormPage() {
     }
 
     setIsSubmitting(true);
-    setSuccessMessage("");
 
     try {
       // Call server action to create record
       const result = await createRecord({
         userId: user.id,
         formData,
-        fields: EFORM_C_SCHEMA.fields,
         validityHours: EFORM_C_SCHEMA.validityHours,
       });
 
       if (result.success) {
         setGeneratedRecord(result.record);
-        setSuccessMessage("Record created successfully!");
         setFormData({});
         setErrors({});
       } else {
@@ -134,7 +117,6 @@ export default function FormPage() {
 
   const handleCreateNewEntry = () => {
     setGeneratedRecord(null);
-    setSuccessMessage("");
     setFormData({});
     setErrors({});
   };

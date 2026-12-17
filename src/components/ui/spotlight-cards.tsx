@@ -205,13 +205,11 @@ Card.displayName = "Card";
 export interface SpotlightCardsProps {
   items?: SpotlightItem[];
   className?: string;
-  isDark?: boolean;
 }
 
 export default function SpotlightCards({
   items = DEFAULT_ITEMS,
   className,
-  isDark,
 }: SpotlightCardsProps) {
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
 

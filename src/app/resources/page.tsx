@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { resources } from "@/lib/data/resources";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Resources & Guides | MineralTrack",

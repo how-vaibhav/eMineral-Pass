@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 
 /**
  * GET /api/health
  * Health check endpoint for monitoring
  */
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     // Check database connectivity
     const { error } = await supabaseAdmin.from('users').select('count', { count: 'exact', head: true })

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -48,8 +48,6 @@ export default function SettingsPage() {
   interface HostRecord {
     id: string;
   }
-
-  const isDark = effectiveTheme === "dark";
 
   const handleCopyUserId = () => {
     if (user?.id) {

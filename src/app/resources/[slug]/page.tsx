@@ -1,4 +1,4 @@
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getResourceBySlug, resources } from "@/lib/data/resources";
@@ -9,8 +9,7 @@ type Props = {
 
 // 1. Dynamic SEO Metadata Generation
 export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata
+  { params }: Props
 ): Promise<Metadata> {
   const resolvedParams = await params;
   const resource = getResourceBySlug(resolvedParams.slug);
@@ -20,9 +19,6 @@ export async function generateMetadata(
       title: "Resource Not Found | MineralTrack",
     };
   }
-
-  // Optionally fetch parent metadata if needed
-  // const previousImages = (await parent).openGraph?.images || []
 
   return {
     title: resource.title,

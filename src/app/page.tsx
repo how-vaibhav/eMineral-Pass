@@ -7,8 +7,6 @@ import {
   Shield,
   BookOpen,
   ArrowRight,
-  Truck,
-  Building2,
   ScanLine,
 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
@@ -18,51 +16,6 @@ import { TextReveal } from "@/components/ui/text-reveal";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { FunnelChart } from "@/components/ui/funnel-chart";
 
-
-// ─── Why card ─────────────────────────────────────────────────────────────────
-function WhyCard({
-  icon,
-  title,
-  desc,
-  color,
-  delay,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  desc: string;
-  color: string;
-  delay: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay }}
-      whileHover={{ y: -4 }}
-      className="relative group flex gap-4 p-5 sm:p-6 rounded-2xl
-                 border border-slate-200 dark:border-white/6
-                 bg-white dark:bg-white/2
-                 hover:border-slate-300 dark:hover:border-white/12
-                 hover:bg-slate-50 dark:hover:bg-white/5
-                 transition-all duration-300"
-    >
-      <div
-        className={`mt-0.5 w-10 h-10 rounded-xl ${color} flex items-center justify-center shrink-0`}
-      >
-        {icon}
-      </div>
-      <div>
-        <h4 className="font-bold text-slate-900 dark:text-white mb-1">
-          {title}
-        </h4>
-        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          {desc}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function Home() {

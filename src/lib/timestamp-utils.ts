@@ -47,7 +47,8 @@ export function parseTimestamp(timestamp: string): Date {
   try {
     const [datePart, timePart, period] = timestamp.split(" ");
     const [day, month, year] = datePart.split("-").map(Number);
-    let [hours, minutes, seconds] = timePart.split(":").map(Number);
+    const [parsedHours, minutes, seconds] = timePart.split(":").map(Number);
+    let hours = parsedHours;
 
     // Convert from 12-hour to 24-hour format
     if (period === "PM" && hours !== 12) {

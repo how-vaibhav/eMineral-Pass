@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useTheme } from "@/context/ThemeContext";
 import { useAuth } from "@/context/AuthContext";
-import { motion } from "framer-motion";
-import { MapPin, Mail, Phone, ShieldCheck, ArrowUpRight, Zap, Leaf, Truck } from "lucide-react";
+import { MapPin, Mail, ShieldCheck, ArrowUpRight, Zap } from "lucide-react";
 import { AnimatedLogo } from "@/components/ui/animated-logo";
 
 export function GlobalFooter() {
-  const { effectiveTheme } = useTheme();
   const { isAuthenticated } = useAuth();
-  const isDark = effectiveTheme === "dark";
 
   return (
     <footer className="relative overflow-hidden pt-20 pb-10 border-t border-border/40 bg-background transition-colors">

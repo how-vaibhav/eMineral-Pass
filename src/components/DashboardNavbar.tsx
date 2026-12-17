@@ -2,7 +2,7 @@
 
 import React, { memo, useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { Menu, X, Sun, Moon, LogOut } from "lucide-react";
@@ -10,7 +10,6 @@ import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 
 function DashboardNavbarComponent() {
   const [mounted, setMounted] = useState(false);
-  const router = useRouter();
   const { user, signOut, isAuthenticated } = useAuth();
   const { effectiveTheme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

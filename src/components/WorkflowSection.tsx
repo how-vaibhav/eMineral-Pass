@@ -10,7 +10,6 @@ import {
   QrCode,
   FileDown,
   Building2,
-  BadgeCheck,
 } from "lucide-react";
 import SpotlightCards from "./ui/spotlight-cards";
 
@@ -88,7 +87,7 @@ Hub.displayName = "Hub";
 
 // ─── Main Component ────────────────────────────────────────────────────────
 
-export function WorkflowBeamDiagram({ isDark }: { isDark: boolean }) {
+export function WorkflowBeamDiagram() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Input nodes (left side)
@@ -314,7 +313,7 @@ export function WorkflowSection({ isDark }: { isDark: boolean }) {
               mineral-track / workflow-engine
             </span>
           </div>
-          <WorkflowBeamDiagram isDark={isDark} />
+          <WorkflowBeamDiagram />
           {/* Legend */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-x-6 sm:gap-y-2 px-4 sm:px-6 pb-5 border-t border-slate-700/40 pt-4">
             <LegendItem color="bg-blue-500" label="Form inputs" />
@@ -326,7 +325,7 @@ export function WorkflowSection({ isDark }: { isDark: boolean }) {
         </motion.div>
 
         {/* Steps grid */}
-        <SpotlightCards isDark={isDark} />
+        <SpotlightCards />
       </div>
     </section>
   );

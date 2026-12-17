@@ -18,10 +18,6 @@ import { supabase } from "@/lib/supabase";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import type { UserRole } from "@/types/auth";
 
-interface HostStatus {
-  status: "active" | "pending";
-}
-
 export default function SignInPage() {
   const router = useRouter();
   const { effectiveTheme } = useTheme();
@@ -90,9 +86,7 @@ export default function SignInPage() {
         .from("user_roles")
         .select("status")
         .eq("user_id", user.id)
-        .single()) as { data: { status: String } | null };
-
-      console.log(host);
+        .single()) as { data: { status: string } | null };
 
       // Wait 1.5 seconds to show success message, then redirect
       setTimeout(() => {

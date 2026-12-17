@@ -14,7 +14,6 @@ const COPY_HEIGHT = 95; // Each section height (optimized for 3 equal sections)
 const COPY_GAP = 0; // Gap between sections on same page
 const HEADER_HEIGHT = 32; // Header area within each section (reduced)
 const ROW_SPACING = 3; // Vertical spacing between data rows (reduced)
-const BORDER_WIDTH = 0.5; // Thin border for sections
 
 // QR Code positioning
 const QR_SIZE = 15; // QR code size in mm (reduced)
@@ -31,8 +30,6 @@ const COL_3_X = 138;
 const COL_3_WIDTH = 61;
 
 const FONT_SIZE_BODY = 7.5;
-const FONT_SIZE_TITLE_HINDI = 10;
-const FONT_SIZE_TITLE_ENG = 8.5;
 
 /* ================= TYPES ================= */
 
@@ -42,17 +39,10 @@ interface PDFGenerationOptions {
 
 /* ================= FILE LOADERS ================= */
 
-let cachedDevanagariBase64: string | null = null;
-let devanagariLoadAttempted = false;
-let cachedLogoBase64: string | null = null;
-
 // Cache for heading images (1, 2, 3)
 let cachedHeadingImage1: string | null = null;
 let cachedHeadingImage2: string | null = null;
 let cachedHeadingImage3: string | null = null;
-
-// Cache for rendered Hindi canvas images (avoid re-rendering per PDF)
-const hindiCanvasCache = new Map<string, string>();
 
 /**
  * Register Devanagari font with jsPDF
@@ -124,25 +114,16 @@ function setFontForText(pdf: jsPDF, text: string, bold = false) {
   pdf.setFont("helvetica", weight);
 }
 
-function getLogoBase64(): string | null {
-  if (cachedLogoBase64) return cachedLogoBase64;
-  try {
-    const logoPath = path.join(process.cwd(), "public", "logo.png");
-    const logoBuffer = fs.readFileSync(logoPath);
-    cachedLogoBase64 = `data:image/png;base64,${logoBuffer.toString("base64")}`;
-    return cachedLogoBase64;
-  } catch (error) {
-    console.warn("[PDF-Logo] ⚠️ logo.png not found in public folder.", error);
-    return null;
-  }
-}
-
 /**
  * Load heading images (1.jpg.jpeg, 2.jpg.jpeg, 3.jpg.jpeg)
  */
 function getHeadingImageBase64(imageNumber: 1 | 2 | 3): string | null {
-  const cacheVar = `cachedHeadingImage${imageNumber}` as const;
-  const cached = eval(cacheVar);
+  const cached =
+    imageNumber === 1
+      ? cachedHeadingImage1
+      : imageNumber === 2
+        ? cachedHeadingImage2
+        : cachedHeadingImage3;
 
   if (cached) return cached;
 
@@ -166,84 +147,6 @@ function getHeadingImageBase64(imageNumber: 1 | 2 | 3): string | null {
       error,
     );
     return null;
-  }
-}
-
-/**
- * Render Hindi text directly using jsPDF's registered Devanagari font
- * No canvas needed - works on all environments (local + Vercel)
- */
-function renderHindiTextToPDF(
-  pdf: jsPDF,
-  text: string,
-  x: number,
-  y: number,
-  fontSize: number = 10,
-  isBold: boolean = true,
-  color: number[] = [0, 0, 0],
-): void {
-  try {
-    console.log(
-      `[PDF-Hindi] Rendering directly: "${text.substring(0, 30)}..."`,
-    );
-
-    // Set text color
-    pdf.setTextColor(color[0], color[1], color[2]);
-
-    // Set font to DevanagariFont (already registered)
-    setFontForText(pdf, text, isBold);
-    pdf.setFontSize(fontSize);
-
-    // Draw text directly to PDF
-    pdf.text(text, x, y, { align: "center" });
-
-    // Reset text color to black
-    pdf.setTextColor(0, 0, 0);
-
-    console.log("[PDF-Hindi] ✓ Direct PDF rendering successful");
-  } catch (error) {
-    console.error("[PDF-Hindi] ❌ Failed to render Hindi text:", error);
-    // Fallback: try with helvetica
-    pdf.setFont("helvetica", isBold ? "bold" : "normal");
-    pdf.text("[Hindi Text]", x, y, { align: "center" });
-  }
-}
-
-/**
- * Render Hindi copy title directly using jsPDF
- * No canvas needed - works on all environments
- */
-function renderHindiCopyTitleToPDF(
-  pdf: jsPDF,
-  text: string,
-  x: number,
-  y: number,
-  fontSize: number = 7.5,
-  color: number[] = [0, 0, 0],
-): void {
-  try {
-    console.log(`[PDF-CopyTitle] Rendering: "${text.substring(0, 30)}..."`);
-
-    // Set text color
-    pdf.setTextColor(color[0], color[1], color[2]);
-
-    // Set font to DevanagariFont
-    setFontForText(pdf, text, true);
-    pdf.setFontSize(fontSize);
-
-    // Draw text directly to PDF
-    pdf.text(text, x, y, { align: "center" });
-
-    // Reset text color to black
-    pdf.setTextColor(0, 0, 0);
-
-    console.log("[PDF-CopyTitle] ✓ Direct PDF rendering successful");
-  } catch (error) {
-    console.error("[PDF-CopyTitle] ❌ Failed to render copy title:", error);
-    pdf.setFont("helvetica", "bold");
-    pdf.setTextColor(color[0], color[1], color[2]);
-    pdf.text("[Hindi Title]", x, y, { align: "center" });
-    pdf.setTextColor(0, 0, 0);
   }
 }
 
@@ -351,8 +254,6 @@ function renderCenteredText(
 
   // For Devanagari text, use splitTextToSize for better rendering
   let textWidth: number;
-  let centeredX: number;
-
   if (hasDevanagari(safeText)) {
     // Devanagari text may have different metrics
     const lines = pdf.splitTextToSize(safeText, pageWidth - PAGE_MARGIN_X * 2);
@@ -365,7 +266,7 @@ function renderCenteredText(
     textWidth = pdf.getTextWidth(safeText);
   }
 
-  centeredX = (pageWidth - textWidth) / 2;
+  const centeredX = (pageWidth - textWidth) / 2;
   console.log(
     "[PDF-Text] Position:",
     centeredX,
@@ -382,10 +283,6 @@ function renderCenteredText(
   pdf.setTextColor(0, 0, 0);
 }
 
-function drawTopBar(pdf: jsPDF) {
-  // Print/Back box removed - no longer needed
-}
-
 /* ================= COPY RENDERER ================= */
 
 function renderCopy(
@@ -396,8 +293,6 @@ function renderCopy(
   options: PDFGenerationOptions,
   headingImageNumber?: 1 | 2 | 3,
 ) {
-  const boxWidth = 210 - PAGE_MARGIN_X * 2;
-
   // Black border removed
 
   let y = startY;
@@ -801,7 +696,6 @@ export async function generatePDF(
     };
 
     // Draw Top Actions Bar
-    drawTopBar(pdf);
 
     // Adjusted starting Y positions - 3 equal sections with proper spacing
     const START_Y_1 = TOP_MARGIN;
