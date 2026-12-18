@@ -25,7 +25,7 @@ interface NodeProps {
 const Node = forwardRef<HTMLDivElement, NodeProps>(
   ({ className, children, label, sublabel }, ref) => {
     return (
-      <div className="flex flex-col items-center gap-3">
+      <div className="flex w-22 flex-col items-center gap-2 text-center sm:w-32 sm:gap-3">
         <div
           ref={ref}
           className={cn(
@@ -37,11 +37,11 @@ const Node = forwardRef<HTMLDivElement, NodeProps>(
           {children}
         </div>
         <div className="text-center">
-          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight">
+          <p className="text-xs font-semibold leading-tight text-slate-800 dark:text-slate-200 sm:text-sm">
             {label}
           </p>
           {sublabel && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
+            <p className="mt-0.5 text-[10px] leading-tight text-slate-500 dark:text-slate-400 sm:text-xs">
               {sublabel}
             </p>
           )}
@@ -62,7 +62,7 @@ const Hub = forwardRef<HTMLDivElement, { className?: string }>(
           ref={ref}
           className={cn(
             "z-10 flex items-center justify-center rounded-full border-2",
-            "w-24 h-24 shadow-2xl transition-transform duration-300 hover:scale-105",
+            "h-20 w-20 shadow-2xl transition-transform duration-300 hover:scale-105 sm:h-24 sm:w-24",
             "bg-linear-to-br from-cyan-500 to-blue-600",
             "border-cyan-400/60 shadow-cyan-500/40",
             className,
@@ -70,14 +70,14 @@ const Hub = forwardRef<HTMLDivElement, { className?: string }>(
         >
           {/* Mineral Track logo / shield */}
           <div className="flex flex-col items-center gap-0.5">
-            <ShieldCheck className="w-9 h-9 text-white drop-shadow" />
+            <ShieldCheck className="h-7 w-7 text-white drop-shadow sm:h-9 sm:w-9" />
           </div>
         </div>
         <div className="text-center">
-          <p className="text-sm font-bold text-cyan-600 dark:text-cyan-400 leading-tight">
+          <p className="text-xs font-bold leading-tight text-cyan-600 dark:text-cyan-400 sm:text-sm">
             Mineral Track
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Processing Engine</p>
+          <p className="mt-0.5 text-[10px] leading-tight text-slate-500 dark:text-slate-400 sm:text-xs">Processing Engine</p>
         </div>
       </div>
     );
@@ -104,18 +104,18 @@ export function WorkflowBeamDiagram() {
   const hostRef = useRef<HTMLDivElement>(null);
 
   const nodeBase =
-    "w-16 h-16 border-slate-300 bg-white/90 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 backdrop-blur-sm";
+    "h-14 w-14 border-slate-300 bg-white/90 shadow-sm backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-800/90 sm:h-16 sm:w-16";
 
   return (
-    <div className="w-full overflow-x-auto pb-6 snap-x touch-pan-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div className="w-full pb-4">
       <div
         ref={containerRef}
-        className="relative flex min-h-[350px] min-w-[650px] sm:min-w-0 w-full items-center justify-center overflow-hidden py-8 px-4"
+        className="relative flex min-h-110 w-full items-center justify-center overflow-hidden px-1 py-6 sm:min-h-87.5 sm:px-4 sm:py-8"
       >
         {/* ── Grid Layout ── */}
-        <div className="flex w-full max-w-xl items-center justify-between px-2 sm:px-6 scale-90 sm:scale-100 mx-auto">
+        <div className="mx-auto grid w-full max-w-3xl grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] items-center gap-1 px-1 sm:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)] sm:gap-4 sm:px-4">
           {/* Left column — Inputs */}
-        <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-5 sm:gap-8">
           <Node
             ref={formRef}
             label="eForm-C"
@@ -148,7 +148,7 @@ export function WorkflowBeamDiagram() {
         <Hub ref={hubRef} />
 
         {/* Right column — Outputs */}
-        <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-5 sm:gap-8">
           <Node
             ref={qrRef}
             label="QR Pass"
@@ -180,30 +180,38 @@ export function WorkflowBeamDiagram() {
 
       {/* ── Beams: Inputs → Hub ── */}
       <AnimatedBeam
+        gradientId="form-engine-gradient"
         containerRef={containerRef}
         fromRef={formRef}
         toRef={hubRef}
-        curvature={-25}
+        curvature={-55}
+        endXOffset={-35}
+        endYOffset={-16}
         gradientStartColor="#3b82f6"
         gradientStopColor="#06b6d4"
         duration={3.5}
         delay={0}
       />
       <AnimatedBeam
+        gradientId="user-engine-gradient"
         containerRef={containerRef}
         fromRef={userRef}
         toRef={hubRef}
         curvature={0}
+        endXOffset={-40}
         gradientStartColor="#06b6d4"
         gradientStopColor="#0ea5e9"
         duration={3.5}
         delay={0.6}
       />
       <AnimatedBeam
+        gradientId="vehicle-engine-gradient"
         containerRef={containerRef}
         fromRef={vehicleRef}
         toRef={hubRef}
-        curvature={25}
+        curvature={55}
+        endXOffset={-35}
+        endYOffset={16}
         gradientStartColor="#6366f1"
         gradientStopColor="#06b6d4"
         duration={3.5}
@@ -212,10 +220,13 @@ export function WorkflowBeamDiagram() {
 
       {/* ── Beams: Hub → Outputs ── */}
       <AnimatedBeam
+        gradientId="engine-qr-gradient"
         containerRef={containerRef}
         fromRef={hubRef}
         toRef={qrRef}
-        curvature={-25}
+        curvature={55}
+        startXOffset={35}
+        startYOffset={-16}
         reverse
         gradientStartColor="#06b6d4"
         gradientStopColor="#10b981"
@@ -223,10 +234,12 @@ export function WorkflowBeamDiagram() {
         delay={0.3}
       />
       <AnimatedBeam
+        gradientId="engine-pdf-gradient"
         containerRef={containerRef}
         fromRef={hubRef}
         toRef={pdfRef}
         curvature={0}
+        startXOffset={40}
         reverse
         gradientStartColor="#06b6d4"
         gradientStopColor="#f97316"
@@ -234,10 +247,13 @@ export function WorkflowBeamDiagram() {
         delay={0.9}
       />
       <AnimatedBeam
+        gradientId="engine-host-gradient"
         containerRef={containerRef}
         fromRef={hubRef}
         toRef={hostRef}
-        curvature={25}
+        curvature={-55}
+        startXOffset={35}
+        startYOffset={16}
         reverse
         gradientStartColor="#06b6d4"
         gradientStopColor="#f43f5e"

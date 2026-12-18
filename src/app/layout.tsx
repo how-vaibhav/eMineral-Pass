@@ -6,6 +6,7 @@ import { RootLayoutProvider } from "./root-provider";
 import { GlobalNavbar } from "@/components/GlobalNavbar";
 import { GlobalFooter } from "@/components/GlobalFooter";
 import SchemaMarkup from "./schema";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.mineraltrack.shop"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "MineralTrack | Mineral Transport Authorization",
     template: "%s | MineralTrack",
@@ -44,16 +45,18 @@ export const metadata: Metadata = {
     title: "MineralTrack | Digital Mineral Transport Authorization",
     description:
       "Secure digital mineral transport authorization, QR verification, and compliance tracking platform for mineral movement operations.",
-    url: "https://www.mineraltrack.shop",
+    url: SITE_URL,
     siteName: "MineralTrack",
     locale: "en_IN",
     type: "website",
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "MineralTrack",
     description:
       "Modern mineral transport authorization and verification for compliant operations.",
+    images: [SOCIAL_IMAGE.url],
   },
   icons: {
     icon: [

@@ -5,6 +5,7 @@ import { motion, type Variants } from "framer-motion";
 import { ArrowRight, Shield, Zap, ScanLine, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { EncryptedText } from "@/components/ui/encrypted-text";
+import TopoBackground from "@/components/kokonutui/topo-background";
 import Link from "next/link";
 
 const features = [
@@ -48,24 +49,29 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-500 pt-20">
+    <section className="relative overflow-hidden bg-white pt-20 transition-colors duration-500 dark:bg-slate-950">
       
       {/* --- Premium Background Effects --- */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* Subtle dot grid */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTI4LDEyOCwxMjgsMC4xKSIvPjwvc3ZnPg==')] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
-        
         {/* Glowing Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-[30rem] h-[30rem] bg-cyan-400/20 dark:bg-cyan-500/10 rounded-full blur-[120px] mix-blend-multiply dark:mix-blend-screen animate-pulse" style={{ animationDuration: '4s' }} />
-        <div className="absolute bottom-1/4 right-1/4 w-[35rem] h-[35rem] bg-blue-500/20 dark:bg-blue-600/10 rounded-full blur-[130px] mix-blend-multiply dark:mix-blend-screen animate-pulse" style={{ animationDuration: '5s', animationDelay: '1s' }} />
+        <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-cyan-400/20 blur-[80px] mix-blend-multiply animate-pulse dark:bg-cyan-500/10 dark:mix-blend-screen sm:h-120 sm:w-120 sm:blur-[120px]" style={{ animationDuration: '4s' }} />
+        <div className="absolute bottom-1/4 right-1/4 h-80 w-80 rounded-full bg-blue-500/20 blur-[80px] mix-blend-multiply animate-pulse dark:bg-blue-600/10 dark:mix-blend-screen sm:h-140 sm:w-140 sm:blur-[130px]" style={{ animationDuration: '5s', animationDelay: '1s' }} />
       </div>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 w-full max-w-5xl mx-auto text-center"
+      <TopoBackground
+        interval={0.11}
+        speed={0.22}
+        interactive
+        seed={26}
+        labels={false}
+        className="min-h-[calc(90vh-5rem)] bg-transparent text-cyan-600 dark:text-cyan-300"
       >
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          className="relative z-10 w-full max-w-5xl mx-auto text-center"
+        >
         {/* Status Badge */}
         <motion.div variants={item} className="mb-8 sm:mb-10 flex justify-center">
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md shadow-xs">
@@ -181,6 +187,7 @@ export function HeroSection() {
         </motion.div>
 
       </motion.div>
+      </TopoBackground>
 
       {/* Fade at bottom */}
       <div className="absolute bottom-0 inset-x-0 h-32 bg-linear-to-t from-white dark:from-slate-950 to-transparent pointer-events-none" />

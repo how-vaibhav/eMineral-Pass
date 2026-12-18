@@ -53,8 +53,8 @@ export default function Home() {
           </p>
         </motion.div>
         
-        <div className="w-full overflow-x-auto pb-6 snap-x touch-pan-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <div className="min-w-[600px] lg:min-w-0 px-4">
+        <div className="w-full pb-6">
+          <div className="w-full px-0 sm:px-4">
             <FunnelChart
               data={[
                 { label: "Annual Mineral Output (Tonnes)", value: 500000000, displayValue: "500M" },
@@ -90,10 +90,10 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════
           WHY MINERAL TRACK
       ══════════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+      <section className="relative overflow-hidden py-16 sm:py-24 lg:py-32 px-4 sm:px-6 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-cyan-500/5 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2" />
+          <div className="absolute top-0 right-0 w-200 h-200 bg-blue-600/5 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2" />
+          <div className="absolute bottom-0 left-0 w-200 h-200 bg-cyan-500/5 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -161,7 +161,7 @@ export default function Home() {
                   transition={{ duration: 0.5, ease: "easeOut" }}
                   className="relative p-5 sm:p-10 rounded-2xl sm:rounded-[2.5rem] border border-slate-200 dark:border-white/5 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl shadow-lg hover:shadow-xl hover:scale-[1.01] sm:hover:scale-[1.02] transition-all duration-500 overflow-hidden group"
                 >
-                  <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
+                  <div className={`absolute inset-0 bg-linear-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
                   <div className="relative z-10 flex items-start gap-4 sm:block">
                     <div className="mb-0 sm:mb-8 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-800 shadow-md inline-flex items-center justify-center border border-slate-100 dark:border-white/5 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 shrink-0">
                       {item.icon}

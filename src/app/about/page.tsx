@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { createPublicPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About MineralTrack",
+export const metadata = createPublicPageMetadata({
+  title: "About",
   description:
     "Learn how MineralTrack helps mineral transport businesses manage eForm-C issuance, QR verification, and compliant mineral movement tracking in India.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 export interface AnimatedBeamProps {
   className?: string;
+  gradientId?: string;
   containerRef: RefObject<HTMLElement | null>;
   fromRef: RefObject<HTMLElement | null>;
   toRef: RefObject<HTMLElement | null>;
@@ -28,6 +29,7 @@ export interface AnimatedBeamProps {
 
 export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   className,
+  gradientId,
   containerRef,
   fromRef,
   toRef,
@@ -47,7 +49,8 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   endXOffset = 0,
   endYOffset = 0,
 }) => {
-  const id = useId();
+  const generatedId = useId();
+  const id = gradientId ?? generatedId;
   const [pathD, setPathD] = useState("");
   const [svgDimensions, setSvgDimensions] = useState({ width: 0, height: 0 });
 

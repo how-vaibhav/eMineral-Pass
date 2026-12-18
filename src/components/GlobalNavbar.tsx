@@ -169,7 +169,7 @@ function GlobalNavbarComponent() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -10, filter: "blur(10px)" }}
             transition={{ duration: 0.2 }}
-            className={`md:hidden fixed top-[72px] left-4 right-4 z-40 rounded-2xl shadow-2xl overflow-hidden ${
+            className={`md:hidden fixed top-18 left-4 right-4 z-40 rounded-2xl shadow-2xl overflow-hidden ${
               isDark
                 ? "bg-slate-900/95 border border-slate-800/80 backdrop-blur-xl shadow-black/50"
                 : "bg-white/95 border border-slate-200/80 backdrop-blur-xl shadow-slate-200/50"

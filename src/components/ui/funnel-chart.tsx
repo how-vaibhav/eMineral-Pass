@@ -57,12 +57,6 @@ export function FunnelChart({
   gap = 6,
 }: FunnelChartProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   if (!data || data.length === 0) return null;
 
@@ -76,7 +70,7 @@ export function FunnelChart({
   const layerOpacities = Array.from({ length: layers }, (_, i) => 0.15 + (i * 0.25));
 
   return (
-    <div ref={containerRef} className={cn("relative w-full aspect-[4/3] sm:aspect-[21/9] group/funnel", className)}>
+    <div className={cn("relative w-full aspect-4/3 sm:aspect-21/9 group/funnel", className)}>
       
       {/* ─── ADVANCED MORPHING SVG LAYER ──────────────────────── */}
       <svg
@@ -97,7 +91,7 @@ export function FunnelChart({
           </linearGradient>
         </defs>
 
-        {isMounted && data.map((stage, i) => {
+        {data.map((stage, i) => {
           // Dynamic Expansion Logic: Expand hovered, slightly compress others
           const isHovered = hoveredIndex === i;
           const isDimmed = hoveredIndex !== null && hoveredIndex !== i;
@@ -146,8 +140,8 @@ export function FunnelChart({
                 return (
                   <motion.path
                     key={layerIdx}
+                    d={pathData}
                     animate={{
-                      d: pathData,
                       opacity: isDimmed ? layerOpacities[layerIdx] * 0.3 : (isHovered ? layerOpacities[layerIdx] + 0.3 : layerOpacities[layerIdx]),
                     }}
                     transition={{ type: "spring", stiffness: 300, damping: 25, mass: 0.8 }}
@@ -177,6 +171,8 @@ export function FunnelChart({
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
               onTouchStart={() => setHoveredIndex(i)}
+              onTouchEnd={() => setHoveredIndex(null)}
+              onTouchCancel={() => setHoveredIndex(null)}
             >
               {/* Holographic Glare Effect */}
               <div 
@@ -189,7 +185,7 @@ export function FunnelChart({
                   initial={{ y: "100%" }}
                   animate={isHovered ? { y: "-100%" } : { y: "100%" }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-                  className="w-full h-[200%] bg-gradient-to-t from-transparent via-white/10 dark:via-white/5 to-transparent rotate-12 blur-md"
+                  className="w-full h-[200%] bg-linear-to-t from-transparent via-white/10 dark:via-white/5 to-transparent rotate-12 blur-md"
                 />
               </div>
 
@@ -216,7 +212,7 @@ export function FunnelChart({
                   transition={{ duration: 0.6, delay: i * 0.1 + 0.2 }}
                   className="flex flex-col items-center relative z-10"
                 >
-                  <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white drop-shadow-md tracking-tight">
+                  <span className="text-base min-[375px]:text-lg sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white drop-shadow-md tracking-tight">
                     <AnimatedCounter value={stage.value} displayValue={stage.displayValue} />
                   </span>
                   
@@ -232,7 +228,7 @@ export function FunnelChart({
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.5, delay: i * 0.1 + 0.4 }}
                   className={cn(
-                    "block text-xs sm:text-sm md:text-base lg:text-lg font-bold transition-all duration-300",
+                    "block text-[9px] min-[375px]:text-[10px] sm:text-sm md:text-base lg:text-lg font-bold transition-all duration-300",
                     isHovered 
                       ? "text-cyan-600 dark:text-cyan-400 scale-110 -translate-y-1 drop-shadow-sm" 
                       : "text-slate-600 dark:text-slate-400"

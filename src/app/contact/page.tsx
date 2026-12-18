@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { createPublicPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact MineralTrack",
+export const metadata = createPublicPageMetadata({
+  title: "Contact",
   description:
     "Contact MineralTrack for digital mineral transport authorization, eForm-C support, and bulk pass management solutions.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
