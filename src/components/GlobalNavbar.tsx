@@ -42,7 +42,7 @@ function GlobalNavbarComponent() {
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`fixed w-full z-50 transition-all ${
+        className={`fixed top-0 w-full z-50 transition-all ${
           isScrolled
             ? isDark
               ? "bg-slate-950/95 border-b border-slate-800 backdrop-blur-lg"
