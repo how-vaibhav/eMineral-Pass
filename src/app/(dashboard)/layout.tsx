@@ -81,7 +81,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider>
-      <main className="mt-16">{children}</main>
+      <main>{children}</main>
     </ThemeProvider>
   );
 }

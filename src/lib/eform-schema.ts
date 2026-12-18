@@ -271,14 +271,15 @@ export const EFORM_C_SCHEMA: FormSchema = {
       placeholder: "+91 XXXXX XXXXX",
     },
 
-    // ===== AUTO-GENERATED FIELDS (USER PROVIDED) =====
+    // ===== AUTO-GENERATED FIELDS =====
     {
       id: "field_generated_on",
       name: "generated_on",
       label: "Generated On",
       type: "text",
-      required: true,
-      placeholder: "e.g., 24-03-2026 05:30:45 AM",
+      required: false,
+      readOnly: true,
+      placeholder: "Auto-generated on submission",
       validation: { minLength: 1, maxLength: 100 },
     },
 
@@ -287,8 +288,9 @@ export const EFORM_C_SCHEMA: FormSchema = {
       name: "valid_upto",
       label: "Valid Upto",
       type: "text",
-      required: true,
-      placeholder: "e.g., 24-03-2026 05:30:45 AM",
+      required: false,
+      readOnly: true,
+      placeholder: "Auto-generated on submission",
       validation: { minLength: 1, maxLength: 100 },
     },
   ],
@@ -299,7 +301,7 @@ export const EFORM_C_SCHEMA: FormSchema = {
  * Helper function to get input fields (exclude auto-generated read-only fields)
  */
 export function getEditableFormFields(): FormFieldDefinition[] {
-  return EFORM_C_SCHEMA.fields.filter((field) => field.name !== "generated_on");
+  return EFORM_C_SCHEMA.fields.filter((field) => !field.readOnly);
 }
 
 /**

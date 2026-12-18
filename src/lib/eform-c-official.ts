@@ -179,14 +179,15 @@ export const EFORM_C_MAIN_FIELDS: FormFieldDefinition[] = [
     validation: { minLength: 1, maxLength: 50 },
   },
 
-  // Row 8 - USER PROVIDED
+  // Row 8 - AUTO-GENERATED
   {
     id: "field_eform_c_generated_on",
     name: "eform_c_generated_on",
     label: "eForm-C Generated On",
     type: "text",
-    required: true,
-    placeholder: "e.g., 24-03-2026 05:30:45 AM",
+    required: false,
+    readOnly: true,
+    placeholder: "Auto-generated on submission",
     validation: { minLength: 1, maxLength: 100 },
   },
   {
@@ -194,8 +195,9 @@ export const EFORM_C_MAIN_FIELDS: FormFieldDefinition[] = [
     name: "eform_c_valid_upto",
     label: "eForm-C Valid Upto",
     type: "text",
-    required: true,
-    placeholder: "e.g., 24-03-2026 05:30:45 AM",
+    required: false,
+    readOnly: true,
+    placeholder: "Auto-generated on submission",
     validation: { minLength: 1, maxLength: 100 },
   },
 

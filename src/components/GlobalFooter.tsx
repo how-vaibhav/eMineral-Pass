@@ -111,7 +111,7 @@ export function GlobalFooter() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span>© 2026 Mineral Track. All rights reserved.</span>
+            <span>© 2027 Mineral Track. All rights reserved.</span>
             <span className="hidden md:inline text-border">•</span>
             <span className="hidden md:inline">Operated under UP Minerals Rules, 2018</span>
           </div>

@@ -11,6 +11,7 @@ import { generateAndStorePDF } from "@/lib/pdf-generator";
 import { FormSubmissionData } from "@/types";
 import { v4 as uuidv4 } from "uuid";
 import { addHours } from "date-fns";
+import { EFORM_C_SCHEMA } from "@/lib/eform-c-official";
 import {
   formatTimestamp,
   calculateValidityExpiration,
@@ -19,7 +20,6 @@ import {
 interface CreateRecordInput {
   userId: string;
   formData: FormSubmissionData;
-  validityHours?: number;
 }
 
 function generateNumericEformCNo(): string {
@@ -41,15 +41,12 @@ function generateNumericEformCNo(): string {
  * - QR code generation and storage
  * - PDF generation and storage
  */
-export async function createRecord({
-  userId,
-  formData,
-  validityHours = 24,
-}: CreateRecordInput) {
+export async function createRecord({ userId, formData }: CreateRecordInput) {
   try {
     const recordId = uuidv4();
     const publicToken = generatePublicToken();
     const eformCNo = generateNumericEformCNo();
+    const validityHours = EFORM_C_SCHEMA.validityHours;
 
     // Generate timestamps using official format (DD-MM-YYYY HH:MM:SS AM/PM)
     const generatedOn = new Date();
@@ -58,18 +55,14 @@ export async function createRecord({
     const validUptoFormatted =
       calculateValidityExpiration(generatedOnFormatted);
 
-    // Use user-provided values if available, otherwise use auto-generated
-    const userProvidedGeneratedOn =
-      formData.eform_c_generated_on || formData.generated_on;
-    const userProvidedValidUpto =
-      formData.eform_c_valid_upto || formData.valid_upto;
-
     // Include generated fields in form data using the correct field names
     const completeFormData: FormSubmissionData = {
       ...formData,
       eform_c_no: eformCNo,
-      eform_c_generated_on: userProvidedGeneratedOn || generatedOnFormatted,
-      eform_c_valid_upto: userProvidedValidUpto || validUptoFormatted,
+      eform_c_generated_on: generatedOnFormatted,
+      eform_c_valid_upto: validUptoFormatted,
+      generated_on: generatedOnFormatted,
+      valid_upto: validUptoFormatted,
     };
 
     // 1. Create record in database
@@ -174,9 +167,9 @@ export async function createRecord({
         pdf_url: pdfUrl,
         eform_c_no: eformCNo,
         generated_on: generatedOnFormatted,
-        valid_upto: userProvidedValidUpto || validUptoFormatted,
+        valid_upto: validUptoFormatted,
         eform_c_generated_on: generatedOnFormatted,
-        eform_c_valid_upto: userProvidedValidUpto || validUptoFormatted,
+        eform_c_valid_upto: validUptoFormatted,
       },
       publicToken,
     };
